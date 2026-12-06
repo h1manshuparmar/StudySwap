@@ -1,0 +1,22 @@
+{
+  "name": "studyswap",
+  "version": "1.0.0",
+  "description": "StudySwap - book peer study sessions without ever overbooking one.",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js",
+    "reset": "node --disable-warning=ExperimentalWarning src/seed.js --reset",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "evidence": "node --disable-warning=ExperimentalWarning scripts/capture-evidence.js",
+    "stress": "node --disable-warning=ExperimentalWarning scripts/concurrency-stress.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

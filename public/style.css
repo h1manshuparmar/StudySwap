@@ -1,0 +1,84 @@
+:root {
+  --bg: #f6f5fa;
+  --card: #ffffff;
+  --ink: #1d1530;
+  --muted: #6b6480;
+  --line: #e4e0ee;
+  --accent: #5b21b6;
+  --accent-soft: #efe9fb;
+  --ok: #0f7a4a;
+  --ok-soft: #e7f6ee;
+  --err: #b42318;
+  --err-soft: #fdeceb;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--muted); }
+.error { color: var(--err); }
+code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+
+.top { background: var(--accent); color: #fff; padding: 22px 0; }
+.top-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.top h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
+.tagline { margin: 2px 0 0; opacity: 0.85; }
+.health { font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.15); }
+.health.up::before { content: "● "; color: #7ee2a8; }
+.health.down::before { content: "● "; color: #ffb4ab; }
+
+.layout { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 28px; padding-top: 24px; padding-bottom: 24px; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+h3 { font-size: 1rem; margin: 24px 0 8px; }
+
+.sessions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.session {
+  width: 100%; text-align: left; display: grid; gap: 6px; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font: inherit; color: inherit;
+}
+.session:hover { border-color: #c9bce6; }
+.session.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.session:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.session-head { display: flex; gap: 8px; align-items: baseline; }
+.sid { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; color: var(--accent); background: var(--accent-soft); padding: 0 6px; border-radius: 4px; }
+.title { font-weight: 600; }
+.start { font-size: 0.9rem; color: var(--muted); }
+.places { font-size: 0.88rem; margin: 0; }
+.places.full { color: var(--err); font-weight: 600; }
+
+.meter { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--accent); }
+.meter.is-full span { background: var(--err); }
+
+.detail { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; align-self: start; }
+.detail h2 { font-size: 1.35rem; margin-bottom: 2px; }
+.detail > .meter { margin: 12px 0 6px; max-width: 360px; }
+
+.book { margin-top: 18px; }
+.book label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 4px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+input { flex: 1 1 180px; padding: 9px 11px; font: inherit; border: 1px solid #cfc8df; border-radius: 8px; }
+button { font: inherit; }
+.row button, .book button {
+  background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; font-weight: 600;
+}
+.row button:hover { filter: brightness(1.1); }
+.hint { font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
+
+.notice { margin-top: 16px; border-radius: 8px; padding: 10px 14px; border: 1px solid; }
+.notice p { margin: 0; font-weight: 600; }
+.notice.ok { background: var(--ok-soft); border-color: #b6e3c9; color: var(--ok); }
+.notice.err { background: var(--err-soft); border-color: #f5c2bd; color: var(--err); }
+.notice details { margin-top: 6px; color: var(--ink); font-size: 0.85rem; }
+.notice summary { cursor: pointer; color: var(--muted); }
+.notice pre { background: #faf9fd; border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow-x: auto; margin: 8px 0 0; }
+
+.bookings { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.bookings li { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); gap: 12px; }
+.ghost { background: transparent; border: 1px solid #cfc8df; border-radius: 8px; padding: 5px 12px; cursor: pointer; color: var(--ink); }
+.ghost:hover { border-color: var(--err); color: var(--err); }
+
+.foot { font-size: 0.85rem; padding-bottom: 32px; }

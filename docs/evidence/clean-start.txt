@@ -1,0 +1,77 @@
+# Clean-folder start, captured 2026-12-04T09:24:54Z
+# Fresh copy of the repository with no node_modules/ and no data/ (what a git clone gives you).
+# OS: MINGW64_NT-10.0-26200 3.6.10-5a1665c8.x86_64 via Git Bash on Windows 11
+
+$ ls
+db
+docs
+package-lock.json
+package.json
+public
+scripts
+src
+test
+
+$ node --version
+v24.22.3
+
+$ npm --version
+11.19.1
+
+$ npm ci
+
+added 65 packages in 2s
+
+$ npm run seed
+
+> studyswap@1.0.0 seed
+> node --disable-warning=ExperimentalWarning src/seed.js
+
+Seeded <fresh-folder>\data\studyswap.db
+┌─────────┬──────┬─────────────────┬─────────────┬──────────┬────────┐
+│ (index) │ id   │ title           │ start       │ capacity │ booked │
+├─────────┼──────┼─────────────────┼─────────────┼──────────┼────────┤
+│ 0       │ 'S1' │ 'Algebra'       │ 'Mon 16:00' │ 3        │ 0      │
+│ 1       │ 'S2' │ 'Resume review' │ 'Tue 17:00' │ 2        │ 0      │
+│ 2       │ 'S3' │ 'Python'        │ 'Wed 16:00' │ 4        │ 0      │
+└─────────┴──────┴─────────────────┴─────────────┴──────────┴────────┘
+
+$ PORT=3000 npm start   (run in the background for this capture)
+
+> studyswap@1.0.0 start
+> node --disable-warning=ExperimentalWarning src/index.js
+
+StudySwap listening on http://localhost:3000
+Database file: <fresh-folder>\data\studyswap.db
+Sessions in database: 3
+
+$ curl -i http://localhost:3000/health
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 96
+ETag: W/"60-XQJUdevNUk5Gdkrqq+2r7bixPJI"
+Date: Fri, 04 Dec 2026 09:25:03 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok","database":"ok","sessions":3,"uptimeSeconds":1,"time":"2026-12-04T09:25:03.388Z"}
+
+$ curl -s http://localhost:3000/sessions
+{"sessions":[{"id":"S1","title":"Algebra","start":"Mon 16:00","capacity":3,"booked":0,"remaining":3,"full":false},{"id":"S2","title":"Resume review","start":"Tue 17:00","capacity":2,"booked":0,"remaining":2,"full":false},{"id":"S3","title":"Python","start":"Wed 16:00","capacity":4,"booked":0,"remaining":4,"full":false}]}
+
+$ curl -s -o /dev/null -w "%{http_code} %{content_type}\n" http://localhost:3000/
+200 text/html; charset=utf-8
+
+$ npm test
+✔ CASE 4: persistence across a server restart (1031.7737ms)
+▶ STRETCH: concurrent bookings across two server processes
+  ✔ 60 simultaneous requests for S2 (capacity 2) produce exactly 2 bookings (632.4024ms)
+✔ STRETCH: concurrent bookings across two server processes (634.7816ms)
+ℹ tests 14
+ℹ suites 3
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2808.1849
